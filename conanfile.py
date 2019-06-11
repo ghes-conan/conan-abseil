@@ -20,6 +20,8 @@ class AbseilConan(ConanFile):
     settings = "os", "arch", "compiler", "build_type"
     _source_subfolder = "source_subfolder"
     _commit_id = "4adaf5490921f13028b55018c9f550277de5aebb"
+    options = {"fPIC": [True, False]}
+    default_options = {"fPIC": False}
 
     def source(self):
         tools.get("{0}/archive/{1}.zip".format(self.homepage, self._commit_id))
@@ -30,6 +32,8 @@ class AbseilConan(ConanFile):
     def _configure_cmake(self):
         cmake = CMake(self)
         cmake.definitions["BUILD_TESTING"] = False
+        if self.options["fPIC"]:
+            cmake.definitions["CMAKE_POSITION_INDEPENDENT_CODE"] = True
         cmake.configure(source_folder=self._source_subfolder)
         return cmake
 
