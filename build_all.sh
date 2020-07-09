@@ -11,7 +11,7 @@ name=abseil
 version=20190523
 
 user="vatic"
-channel="testing"
+channel="stable"
 
 package="${name}/${version}@${user}/${channel}"
 
