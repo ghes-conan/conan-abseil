@@ -74,7 +74,7 @@ class AbseilConan(ConanFile):
             "absl_throw_delegate",
             "absl_city",
             "absl_base",
-            "absl_dynamic_annotations",
+            # "absl_dynamic_annotations",
             "absl_bad_any_cast_impl",
             "absl_scoped_set_env",
             "absl_bad_optional_access",
